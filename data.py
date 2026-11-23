@@ -8,7 +8,7 @@ Two sources:
 from pathlib import Path
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parent   # CSV files sit next to the code
 
 # Columns the engine expects in the fundamentals file (one row per company).
 FUNDAMENTAL_COLUMNS = {

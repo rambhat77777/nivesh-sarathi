@@ -9,13 +9,13 @@ import os
 import pandas as pd
 import streamlit as st
 
-from nivesh.data import load_sample, load_live, FUNDAMENTAL_COLUMNS
-from nivesh.explain import explain_stock, answer_question
-from nivesh.portfolio import build_portfolio, deployment_plan
-from nivesh.profiler import (Investor, profile_investor, HORIZONS, FALL_REACTIONS,
+from data import load_sample, load_live, FUNDAMENTAL_COLUMNS
+from explain import explain_stock, answer_question
+from portfolio import build_portfolio, deployment_plan
+from profiler import (Investor, profile_investor, HORIZONS, FALL_REACTIONS,
                              EXPERIENCE, GOALS)
-from nivesh.risk import risk_metrics, monte_carlo, backtest
-from nivesh.scoring import run_screen, GURUS, PROFILE_WEIGHTS
+from risk import risk_metrics, monte_carlo, backtest
+from scoring import run_screen, GURUS, PROFILE_WEIGHTS
 
 st.set_page_config(page_title="Nivesh Sarathi AI", page_icon="📈", layout="wide")
 

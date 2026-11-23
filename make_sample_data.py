@@ -8,7 +8,7 @@ nivesh/data.py (yfinance prices + Screener.in fundamentals export) for the
 final submission.
 
 Run:  python make_sample_data.py
-Out:  data/fundamentals_sample.csv, data/prices_sample.csv
+Out:  fundamentals_sample.csv, prices_sample.csv
 """
 import numpy as np
 import pandas as pd
@@ -107,6 +107,6 @@ def make_prices(fund, years=10):
 if __name__ == "__main__":
     f = make_fundamentals()
     p = make_prices(f)
-    f.to_csv("data/fundamentals_sample.csv", index=False)
-    p.to_csv("data/prices_sample.csv")
+    f.to_csv("fundamentals_sample.csv", index=False)
+    p.to_csv("prices_sample.csv")
     print(f"Wrote {len(f)} synthetic companies and {len(p)} days of prices.")

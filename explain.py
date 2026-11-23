@@ -8,7 +8,7 @@ import json
 import os
 import urllib.request
 
-from .scoring import GURUS
+from scoring import GURUS
 
 SYSTEM_PROMPT = (
     "You are Nivesh Sarathi, an educational stock-analysis assistant for Indian retail investors. "

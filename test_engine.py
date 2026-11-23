@@ -1,11 +1,11 @@
 """End-to-end check of the engine without the web app. Run: python test_engine.py"""
 import pandas as pd
-from nivesh.profiler import Investor, profile_investor
-from nivesh.data import load_sample
-from nivesh.scoring import run_screen
-from nivesh.portfolio import build_portfolio, deployment_plan
-from nivesh.risk import risk_metrics, monte_carlo, backtest
-from nivesh.explain import explain_stock
+from profiler import Investor, profile_investor
+from data import load_sample
+from scoring import run_screen
+from portfolio import build_portfolio, deployment_plan
+from risk import risk_metrics, monte_carlo, backtest
+from explain import explain_stock
 
 pd.set_option("display.width", 160)
 
