@@ -3,3 +3,8 @@ pandas
 numpy
 yfinance
 scikit-learn
+matplotlib
+openpyxl
+python-docx
+python-pptx
+reportlab

@@ -26,15 +26,18 @@ def red_flags(f):
     reasons = []
     for _, r in f.iterrows():
         why = []
-        if r["altman_z"] < 1.8 and r["sector"] != "Banking":
+        # Altman, Beneish and cash-conversion tests are built for industrial companies,
+        # not banks/NBFCs, so financials skip them.
+        financial = any(w in str(r["sector"]) for w in ("Bank", "Financ"))
+        if r["altman_z"] < 1.8 and not financial:
             why.append(f"Altman Z {r['altman_z']:.2f} in distress zone (<1.8)")
-        if r["beneish_m"] > -1.78:
+        if r["beneish_m"] > -1.78 and not financial:
             why.append(f"Beneish M {r['beneish_m']:.2f} signals possible earnings manipulation (>-1.78)")
         if r["promoter_pledge"] > 25:
             why.append(f"Promoter pledge {r['promoter_pledge']:.0f}% (>25%)")
         if r["auditor_flag"] == 1:
             why.append("Auditor resignation or qualification")
-        if r["cfo_pat"] < 0.5:
+        if r["cfo_pat"] < 0.5 and not financial:
             why.append(f"Weak cash conversion: CFO/PAT {r['cfo_pat']:.2f} (<0.5)")
         reasons.append(why)
     return pd.Series(reasons, index=f.index)
